@@ -1,0 +1,149 @@
+{
+ "phrases": [
+  {
+   "id": "avocat",
+   "mot": "avocat",
+   "cible": 1,
+   "blocs": [
+    "En salade,",
+    "l'avocat",
+    "plaide",
+    "non coupable."
+   ],
+   "seuil": 0.75,
+   "pictos": [
+    "fruit",
+    "robe"
+   ],
+   "sens": [
+    {
+     "nom": "fruit",
+     "exemples": [
+      "J'ai écrasé un avocat sur une tartine avec du citron.",
+      "Elle a acheté un avocat et deux tomates au marché.",
+      "Coupez l'avocat en deux et retirez le noyau.",
+      "Cet avocat est trop dur, il faut le laisser mûrir.",
+      "Une salade de crevettes à l'avocat et au pamplemousse.",
+      "Le guacamole se prépare avec un avocat bien mûr.",
+      "Il mange un avocat à la petite cuillère.",
+      "La chair de l'avocat noircit vite à l'air."
+     ]
+    },
+    {
+     "nom": "juriste",
+     "exemples": [
+      "Son avocat a plaidé pendant deux heures devant les juges.",
+      "Elle a consulté un avocat avant de signer le contrat.",
+      "L'avocat de la défense demande l'acquittement.",
+      "Il est avocat au barreau de Lyon depuis dix ans.",
+      "Le prévenu refuse de parler sans son avocat.",
+      "L'avocat a fait appel du jugement.",
+      "Un avocat commis d'office l'a assisté en garde à vue.",
+      "Les honoraires de cet avocat sont très élevés."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bouchon",
+   "mot": "bouchon",
+   "cible": 0,
+   "blocs": [
+    "Le bouchon",
+    "de champagne",
+    "saute",
+    "au péage",
+    "de l'autoroute."
+   ],
+   "seuil": 0.55,
+   "pictos": [
+    "liege",
+    "file"
+   ],
+   "sens": [
+    {
+     "nom": "liège",
+     "exemples": [
+      "Il a retiré le bouchon de la bouteille de vin.",
+      "Le bouchon de champagne a sauté jusqu'au plafond.",
+      "Ce vin sent le bouchon, il est imbuvable.",
+      "Elle remet le bouchon sur le flacon de parfum.",
+      "Un bouchon en liège flotte dans l'évier.",
+      "Le tire-bouchon a cassé le bouchon en deux.",
+      "Revissez bien le bouchon de la gourde.",
+      "Le bouchon de la carafe est en verre."
+     ]
+    },
+    {
+     "nom": "embouteillage",
+     "exemples": [
+      "Un bouchon de dix kilomètres s'est formé sur l'autoroute.",
+      "Nous sommes restés coincés deux heures dans un bouchon.",
+      "Bison Futé annonce un bouchon à la hauteur de Lyon.",
+      "L'accident a provoqué un énorme bouchon sur le périphérique.",
+      "Le bouchon commence avant la barrière de péage.",
+      "Les vacanciers roulent au pas dans un bouchon interminable.",
+      "Un bouchon s'est formé à cause des travaux sur la rocade.",
+      "La radio signale un bouchon sur l'A7 en direction du sud."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phare",
+   "mot": "phare",
+   "cible": 1,
+   "blocs": [
+    "Face à la mer,",
+    "le phare",
+    "de sa voiture",
+    "éclaire",
+    "le port."
+   ],
+   "seuil": 0.85,
+   "pictos": [
+    "tour",
+    "auto"
+   ],
+   "sens": [
+    {
+     "nom": "tour",
+     "exemples": [
+      "Le phare guide les bateaux vers le port.",
+      "Le gardien monte les marches du phare chaque soir.",
+      "Un phare se dresse au bout de la jetée.",
+      "La lumière du phare balaie la mer toute la nuit.",
+      "Ce phare breton résiste aux tempêtes depuis un siècle.",
+      "Les marins aperçoivent le phare de l'île au loin.",
+      "Nous avons visité le phare de Cordouan en bateau.",
+      "Le phare signale les récifs aux navires."
+     ]
+    },
+    {
+     "nom": "voiture",
+     "exemples": [
+      "Le phare gauche de ma voiture est cassé.",
+      "Il a changé l'ampoule du phare avant.",
+      "Un phare de la moto ne fonctionne plus.",
+      "Le garagiste règle le phare droit du camion.",
+      "Le choc a brisé le phare et le pare-chocs.",
+      "La voiture roulait avec un seul phare allumé.",
+      "Le phare antibrouillard est obligatoire sur ce modèle.",
+      "Le conducteur a oublié d'éteindre le phare de sa voiture."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "trou": 4,
+   "blocs": [
+    "Plein phares,",
+    "le chauffeur",
+    "voit enfin",
+    "le bout",
+    "du ___."
+   ]
+  }
+ ]
+}

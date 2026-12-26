@@ -1,0 +1,82 @@
+@import '@fontsource/overpass/latin-600.css';
+@import '@fontsource/overpass/latin-800.css';
+@import '@fontsource/doto/latin-900.css';
+
+:root { --nuit: #05070D; --diode: #FF9A1A; --bleu: #2F7BFF; --panneau: #0D4A9E; --creme: #F4F6EE; --brun: #6B2E0E; --bord: clamp(96px, 17vh, 190px); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--nuit); color: var(--diode); font-family: Doto, ui-monospace, monospace; font-weight: 900; }
+#route { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; outline: none; cursor: none; }
+body.clavier #route:focus-visible { outline: 2px solid var(--diode); outline-offset: -4px; }
+#voile { position: fixed; inset: 0; background: #F6F1E4; opacity: 0; pointer-events: none; }
+/* Le tableau de bord : une planche sombre et bombée, avec l'afficheur à diodes au milieu */
+#bord { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bord); padding: 0 max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); display: grid; grid-template-columns: 48px 1fr 48px 48px; gap: 10px; align-items: center; pointer-events: none;
+  background: radial-gradient(120% 150% at 50% 118%, #0B0D12 0 62%, #14171E 63%, rgba(5, 7, 13, 0) 66%); }
+#bord > * { margin-top: clamp(22px, 5vh, 46px); }
+#led { margin-bottom: 0; min-height: 2.5em; display: grid; place-items: center; text-align: center; text-wrap: balance; font-size: clamp(15px, min(2.25vw, 3.1vh), 40px); line-height: 1.16; letter-spacing: .06em; text-shadow: 0 0 10px rgba(255, 140, 20, .75), 0 0 2px rgba(255, 190, 90, .9); }
+#led.change { animation: balaie .32s steps(5); }
+@keyframes balaie { from { opacity: .1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; pointer-events: auto; }
+#bord svg { display: block; width: 100%; height: 100%; }
+#bord path { fill: currentColor; } #bord .t { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#son, #demi, #temoin { width: 48px; height: 48px; padding: 10px; color: #6E5A3A; }
+#son { color: var(--diode); grid-column: 4; } #demi { color: var(--diode); grid-column: 3; filter: drop-shadow(0 0 6px rgba(255, 140, 20, .8)); }
+#demi[hidden] { display: none; }
+#son .barre, #son[aria-pressed='true'] .onde { display: none; } #son[aria-pressed='true'] .barre { display: inline; }
+#son.appel { animation: pouls 1.3s ease-in-out infinite; } @keyframes pouls { 50% { filter: drop-shadow(0 0 9px rgba(255, 150, 30, 1)); transform: scale(1.12); } }
+#temoin { color: #1B2740; transition: color .12s, filter .12s; } #temoin.attend { animation: veille 1.5s ease-in-out infinite alternate; } @keyframes veille { to { color: #4C82EE; filter: drop-shadow(0 0 7px rgba(60, 130, 255, .8)); } }
+#temoin.allume { color: var(--bleu); filter: drop-shadow(0 0 8px rgba(60, 130, 255, .95)); }
+button:focus-visible { outline: 2px solid var(--diode); outline-offset: 0; }
+.cache { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.sans { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; padding: 2rem; text-align: center; font-size: 1.3rem; background: var(--nuit); }
+@media (max-width: 560px) { #bord { grid-template-columns: 40px 1fr 44px; gap: 6px; } #temoin { width: 40px; padding: 8px; } #demi { position: absolute; right: 12px; bottom: calc(100% - 18px); } #son { grid-column: 3; } #led { font-size: 15px; } :root { --bord: clamp(116px, 19vh, 160px); } }
+@media (max-width: 360px) { #led { font-size: 14px; letter-spacing: .03em; } }
+@media (prefers-reduced-motion: reduce) { #led.change, #son.appel { animation: none; } #temoin.attend { animation: none; color: #3A62B4; } }
+
+/* ---------- Les touches, en haut : de petites capsules de clavier ---------- */
+kbd { display: inline-block; min-width: 1.55em; padding: .08em .42em .02em; border: 1.5px solid currentColor; border-bottom-width: 3px; border-radius: 6px; font: 800 max(14px, .86em)/1.25 Overpass, sans-serif; text-align: center; }
+#touches { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 0; right: 0; margin: 0; padding: 0 14px; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; pointer-events: none; font: 600 15px/1.3 Overpass, sans-serif; color: #B9AE98; text-shadow: 0 1px 6px #05070D, 0 0 2px #05070D; }
+#touches li[hidden] { display: none; } #touches kbd { color: var(--diode); margin-right: 2px; background: rgba(5, 7, 13, .7); }
+/* ---------- Le bandeau : où on en est, et la phrase telle que l'IA la voit ---------- */
+#fil { position: fixed; left: 50%; bottom: calc(var(--bord) - clamp(8px, 2.6vh, 26px)); transform: translateX(-50%); width: min(980px, calc(100vw - 20px)); display: grid; gap: 7px; justify-items: center; pointer-events: none; font-family: Overpass, sans-serif; }
+#fil[hidden] { display: none; }
+#but { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding: 5px 8px 4px 14px; border-radius: 999px; background: rgba(5, 7, 13, .82); font-size: 16px; font-weight: 600; line-height: 1.25; color: #E9E2D2; text-align: center; }
+#etape { font-weight: 800; color: var(--diode); text-transform: uppercase; letter-spacing: .04em; font-size: 14px; }
+#aide { padding: 3px 12px 1px; border: 1.5px solid var(--diode); border-radius: 999px; color: var(--diode); font: 800 14px/1.4 Overpass, sans-serif; white-space: nowrap; }
+#mots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.mot { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 3px; border: 2px dashed #5B6272; border-radius: 9px; background: rgba(5, 7, 13, .82); color: #8E94A2; font: 800 16px/1.3 Overpass, sans-serif; transition: color .12s, border-color .12s, background .12s, box-shadow .12s; }
+.mot kbd { color: #8E94A2; font-size: 14px; } .mot.vu kbd { color: var(--nuit); }
+.mot.vu { border: 2px solid #fff; background: var(--creme); color: var(--nuit); box-shadow: 0 0 14px rgba(255, 255, 255, .55); }
+.mot.cible { border: 2px solid var(--creme); background: var(--brun); color: var(--creme); }
+.mot.cible i { font-style: normal; color: #FFD9A0; } .mot.cible i::before { content: '→ '; }
+/* ---------- La page d'explication : un grand panneau d'autoroute ---------- */
+dialog#page { margin: auto; padding: 0; border: 0; background: none; color: var(--creme); width: min(680px, calc(100vw - 20px)); max-width: none; max-height: calc(100dvh - 20px); overflow: auto; font: 600 18px/1.45 Overpass, sans-serif; overscroll-behavior: contain; }
+dialog#page::backdrop { background: rgba(5, 7, 13, .8); }
+.panneau { padding: clamp(18px, 4vw, 34px) clamp(18px, 4.4vw, 40px) clamp(18px, 3.4vw, 30px); border-radius: 22px; background: var(--panneau); box-shadow: inset 0 0 0 5px var(--panneau), inset 0 0 0 9px var(--creme), 0 0 60px rgba(47, 123, 255, .35); }
+.panneau .sur { margin: 0 0 6px; font: 800 14px/1.3 Overpass, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #FFD23F; }
+.panneau h2 { margin: 0 0 14px; font: 800 clamp(22px, 6.2vw, 36px)/1.1 Overpass, sans-serif; text-wrap: pretty; }
+.panneau p, .panneau ol, .panneau ul, .panneau dl { margin: 0 0 13px; } .panneau strong { font-weight: 800; color: #fff; }
+.panneau ol, .panneau ul { padding-left: 1.3em; } .panneau li { margin-bottom: 5px; } .panneau li::marker { font-weight: 800; color: #FFD23F; }
+.panneau .brun { display: inline-block; padding: 0 8px; border: 2px solid var(--creme); border-radius: 6px; background: var(--brun); font-weight: 800; white-space: nowrap; }
+.panneau .clavier { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; align-items: center; padding: 13px 16px 11px; border-radius: 12px; background: rgba(5, 7, 13, .38); font-size: 16px; }
+.panneau dt { white-space: nowrap; } .panneau dd { margin: 0; } .panneau kbd { margin-right: 3px; background: rgba(5, 7, 13, .35); }
+.panneau .note { font-size: 15px; color: #D5DEEE; } .panneau a { color: #fff; text-underline-offset: 3px; }
+.panneau .suite { padding: 11px 15px 9px; border-left: 5px solid #FFD23F; border-radius: 4px 10px 10px 4px; background: rgba(5, 7, 13, .3); font-weight: 800; }
+.panneau .suite[hidden] { display: none; }
+/* le bouton reste en vue même quand la page est plus haute que l'écran */
+.actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin: 0 -6px; padding: 18px 6px 10px; background: linear-gradient(rgba(13, 74, 158, 0), var(--panneau) 16px); }
+.actions button { padding: 12px 22px 9px; border: 3px solid var(--creme); border-radius: 12px; font: 800 19px/1.2 Overpass, sans-serif; color: var(--creme); }
+#page-oui { background: var(--creme); color: var(--nuit); } .actions button { background-color: var(--panneau); } #page-oui { background-color: var(--creme); } #page-oui kbd { margin-left: 8px; font-size: 14px; } .actions button[hidden] { display: none; }
+.actions button:focus-visible, #aide:focus-visible, .mot:focus-visible { outline: 3px solid #FFD23F; outline-offset: 3px; }
+/* au doigt : pas de clavier */
+body:not(.doigt) .doigt, body.doigt .souris, body.doigt kbd, body.doigt .clavier, body.doigt #touches { display: none; }
+/* sur un téléphone, la phrase s'écrit en ligne, comme un texte : les mots éclairés ressortent */
+@media (max-width: 760px) {
+  #touches { display: none; } dialog#page { font-size: 16.5px; } #fil { gap: 5px; } #but { font-size: 15px; gap: 2px 10px; padding: 4px 6px 3px 12px; }
+  #mots { display: block; max-width: 100%; padding: 5px 12px 3px; border-radius: 14px; background: rgba(5, 7, 13, .82); text-align: center; line-height: 1.35; }
+  .mot, .mot.vu, .mot.cible { display: inline; padding: 0; border: 0; background: none; box-shadow: none; font-size: 16px; }
+  .mot.vu { color: #fff; text-shadow: 0 0 9px rgba(255, 255, 255, .8); } .mot.cible { color: #FFB877; text-decoration: underline; text-underline-offset: 3px; } .mot.cible i { display: none; }
+}
+/* très petit écran : la phrase et un simple « ? » sur la même ligne, pour ne cacher aucun panneau */
+@media (max-width: 360px) { #fil { grid-template-columns: 1fr auto; align-items: end; gap: 6px; } #but { display: contents; } #etape, #consigne { display: none; } #aide { grid-area: 1 / 2; width: 40px; height: 40px; padding: 2px 0 0; overflow: hidden; background: rgba(5, 7, 13, .82); font-size: 0; } #aide::before { content: '?'; font-size: 20px; } #mots { grid-area: 1 / 1; } }
+@media (max-height: 520px) { #touches li[data-t='aide'], #touches li[data-t='son'] { display: none; } #consigne { display: none; } #fil { gap: 4px; } .mot { padding: 2px 8px 0; } }
+@media (prefers-reduced-motion: reduce) { .mot { transition: none; } }

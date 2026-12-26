@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recoudre le ciel</title>
+<meta name="description" content="Cette nuit-là, le ciel se déchira. Il te reste une aiguille et du fil d'or.">
+<meta name="theme-color" content="#EDE3CD">
+<meta property="og:title" content="Recoudre le ciel">
+<meta property="og:description" content="Cette nuit-là, le ciel se déchira. Il te reste une aiguille et du fil d'or.">
+<meta property="og:image" content="https://2oublev.github.io/creative-skills/recoudre-le-ciel/partage.jpg">
+<meta property="og:url" content="https://2oublev.github.io/creative-skills/recoudre-le-ciel/">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<h1 class="cache">Recoudre le ciel</h1>
+<div id="planche"><canvas id="gravure"></canvas></div>
+<canvas id="fil" tabindex="0" role="button" aria-label="Le ciel est déchiré. Passe l'aiguille d'un bord à l'autre de la déchirure pour la recoudre, ou appuie sur Espace pour faire un point."></canvas>
+<p id="legende" aria-live="polite"></p>
+<button id="garder" type="button" hidden>garder ce ciel</button>
+<button id="son" type="button" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="plein" d="M8 19h8l10-9v28l-10-9H8z"/><path class="onde" d="M31 17c4 4 4 10 0 14M36 12c7 7 7 17 0 24"/><path class="barre" d="M32 18l12 12M44 18L32 30"/></svg></button>
+<noscript><p class="sans">Cette nuit-là, le ciel se déchira. Il faudrait JavaScript pour le recoudre.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

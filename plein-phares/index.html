@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plein phares</title>
+<meta name="description" content="Une autoroute, la nuit. Une phrase sur des panneaux géants. Un mot qui change de sens selon ce que tes phares éclairent : c'est ainsi qu'une IA lit.">
+<meta name="theme-color" content="#05070D">
+<meta property="og:title" content="Plein phares">
+<meta property="og:description" content="Éclaire une phrase écrite sur des panneaux d'autoroute, et vois comment une IA comprend un mot.">
+<meta property="og:image" content="https://2oublev.github.io/creative-skills/plein-phares/partage.jpg">
+<meta property="og:url" content="https://2oublev.github.io/creative-skills/plein-phares/">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<h1 class="cache">Plein phares</h1>
+<canvas id="route" tabindex="0" role="application" aria-label="Une autoroute de nuit. Dirigez le faisceau des phares avec la souris, le doigt ou les flèches du clavier pour éclairer les panneaux. Chiffres : viser un mot. Espace : appel de phares. I : indice. H : aide. M : son."></canvas>
+<div id="voile" aria-hidden="true"></div>
+<ul id="touches" aria-label="Raccourcis clavier">
+  <li data-t="viser"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> viser</li>
+  <li data-t="mots"><kbd>1</kbd> à <kbd id="t-n">4</kbd> viser un mot</li>
+  <li data-t="espace"><kbd>Espace</kbd> <span id="t-espace">allumer les phares</span></li>
+  <li data-t="indice"><kbd>I</kbd> indice</li>
+  <li data-t="rejouer"><kbd>R</kbd> recommencer</li>
+  <li data-t="aide"><kbd>H</kbd> aide</li>
+  <li data-t="son"><kbd>M</kbd> son</li>
+</ul>
+<div id="fil" hidden>
+  <p id="but"><b id="etape"></b><span id="consigne"></span><button id="aide" type="button" aria-label="Ouvrir l'aide">? Aide</button></p>
+  <div id="mots" role="group" aria-label="La phrase, telle que l'IA la voit"></div>
+</div>
+<div id="bord">
+  <span id="temoin" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M27 12c9 0 15 5 15 12s-6 12-15 12c-3 0-5-5-5-12s2-12 5-12z"/><path class="t" d="M6 14h13M4 21h14M4 27h14M6 34h13"/></svg></span>
+  <p id="led" aria-live="polite"></p>
+  <button id="demi" type="button" hidden aria-label="Faire demi-tour et recommencer"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="t" d="M16 40V20a9 9 0 0 1 18 0v12"/><path d="M26 30h16l-8 11z"/></svg></button>
+  <button id="son" type="button" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h8l10-9v28l-10-9H8z"/><path class="t onde" d="M31 17c4 4 4 10 0 14M36 12c7 7 7 17 0 24"/><path class="t barre" d="M32 18l12 12M44 18L32 30"/></svg></button>
+</div>
+<dialog id="page" aria-labelledby="page-titre">
+  <div class="panneau">
+    <p class="sur" id="page-sur"></p>
+    <h2 id="page-titre"></h2>
+    <div id="page-corps"></div>
+    <p class="suite" id="page-suite"></p>
+    <div class="actions"><button id="page-non" type="button" hidden></button><button id="page-oui" type="button"></button></div>
+  </div>
+</dialog>
+<noscript><p class="sans">Une autoroute, la nuit, et une phrase sur des panneaux. Il faudrait JavaScript pour allumer les phares.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

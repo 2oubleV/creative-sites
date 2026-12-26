@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tenir la porte</title>
+<meta name="description" content="Tu tiens la porte à quelqu'un qui est encore beaucoup trop loin.">
+<meta name="theme-color" content="#F4F7F2">
+<meta property="og:title" content="Tenir la porte">
+<meta property="og:description" content="Tu tiens la porte à quelqu'un qui est encore beaucoup trop loin.">
+<meta property="og:image" content="https://2oublev.github.io/creative-skills/tenir-la-porte/partage.jpg">
+<meta property="og:url" content="https://2oublev.github.io/creative-skills/tenir-la-porte/">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<h1 class="cache">Tenir la porte</h1>
+<canvas id="scene" tabindex="0" role="button" aria-label="Une grande porte rouge. Garde appuyé, au doigt, à la souris ou avec Espace, pour la tenir à quelqu'un qui arrive du bout du couloir."></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="mots" aria-hidden="true"></div>
+<p id="annonce" class="cache" aria-live="polite"></p>
+<button id="son" type="button" aria-label="Couper le son" aria-pressed="false">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path class="hp" d="M12 20h6l8-6v20l-8-6h-6z"/><path class="onde" d="M31 18c4 3 4 9 0 12"/><path class="barre" d="M12 12l24 24"/></svg>
+</button>
+<noscript><p class="sans">Quelqu'un arrive du bout du couloir. Il faudrait JavaScript pour lui tenir la porte.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
