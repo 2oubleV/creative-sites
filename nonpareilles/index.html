@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nonpareilles · secouez, et le hasard retombe en gâteau</title>
+  <meta name="description" content="Secouez une cloche pleine de perles de sucre : un vrai petit réseau de neurones les fait retomber en gâteau. Pour comprendre comment une IA fabrique une image.">
+  <meta property="og:title" content="Nonpareilles">
+  <meta property="og:description" content="Secouez la cloche, et le hasard retombe en gâteau. Comment une IA fabrique une image, à jouer.">
+  <meta property="og:image" content="https://2oublev.github.io/creative-skills/nonpareilles/partage.jpg">
+  <meta property="og:url" content="https://2oublev.github.io/creative-skills/nonpareilles/">
+  <meta name="theme-color" content="#2A1626">
+  <link rel="icon" href="./icone.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="scene" tabindex="0" aria-label="Une cloche de verre posée sur un présentoir, pleine de perles de sucre. Maintenez Espace ou le clic pour la secouer, relâchez pour laisser les perles retomber en gâteau."></canvas>
+
+  <p id="enseigne" aria-hidden="true">Nonpareilles</p>
+
+  <ul id="touches" aria-label="Raccourcis clavier">
+    <li data-t="espace"><kbd>Espace</kbd> <span id="t-espace">maintenir : secouer</span></li>
+    <li data-t="etiquettes"><kbd>1</kbd>…<kbd>6</kbd> étiquette</li>
+    <li data-t="insistance"><kbd>←</kbd> <kbd>→</kbd> insistance</li>
+    <li data-t="melange"><kbd>Maj</kbd>+<kbd>1</kbd>…<kbd>6</kbd> mélanger</li>
+    <li data-t="meme"><kbd>R</kbd> même secousse</li>
+  </ul>
+
+  <button id="son" type="button" aria-pressed="true" aria-label="Couper le son">Son <kbd>M</kbd></button>
+
+  <button id="aide" type="button">Aide <kbd>H</kbd></button>
+
+  <aside id="etagere" aria-label="Les gâteaux déjà retombés"></aside>
+
+  <div id="fil">
+    <div id="carte">
+      <p id="nom">Religieuse</p>
+      <div id="jauge" role="img" aria-label="Part de hasard dans les perles"><i id="zone" hidden></i><b id="niveau"></b></div>
+      <p id="etat">100 % de hasard</p>
+    </div>
+    <p id="but"><b id="etape"></b><span id="consigne"></span></p>
+    <div id="etiquettes" role="group" aria-label="Étiquettes" hidden></div>
+    <div id="reglages" hidden>
+      <label id="l-insistance" hidden>Insistance <input id="insistance" type="range" min="0" max="5" step="0.5" value="2"> <output id="v-insistance">2</output></label>
+      <button id="melanger" type="button" aria-pressed="false" hidden>Mélanger</button>
+      <button id="meme" type="button" hidden>Même secousse</button>
+    </div>
+  </div>
+
+  <dialog id="page" aria-labelledby="page-titre">
+    <div class="feuille">
+      <p id="page-sur"></p>
+      <h1 id="page-titre"></h1>
+      <div id="page-corps"></div>
+      <p id="page-suite"></p>
+      <div class="actions"><button id="page-non" type="button" hidden></button><button id="page-oui" type="button"></button></div>
+    </div>
+  </dialog>
+
+  <div id="secours" hidden>
+    <h1>Nonpareilles</h1>
+    <p>Ce site fait tourner un petit réseau de neurones dans la carte graphique, et ce navigateur ne le permet pas. Essayez avec un navigateur récent.</p>
+    <img src="./partage.jpg" alt="Une cloche de verre sur un présentoir rose, pleine de perles de sucre qui dessinent un gâteau.">
+  </div>
+  <noscript>
+    <div id="sans-js">
+      <h1>Nonpareilles</h1>
+      <p>Secouez une cloche pleine de perles de sucre, et un réseau de neurones les fait retomber en gâteau. Ce site a besoin de JavaScript.</p>
+      <img src="./partage.jpg" alt="Une cloche de verre sur un présentoir rose, pleine de perles de sucre qui dessinent un gâteau.">
+    </div>
+  </noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
