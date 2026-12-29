@@ -1,0 +1,23 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Essai : mur</title><link rel="stylesheet" href="commun.css"><style>
+body { background: #f1f1ef; color: #111 } #mur { position: fixed; inset: 0; cursor: grab; touch-action: none } #mur.tire { cursor: grabbing }
+.p { position: absolute; left: 0; top: 0; will-change: transform } .p .i { overflow: hidden; position: relative } .p .i video, .p .i img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover } .p .i video { opacity: 0; transition: opacity .25s } .p.on .i video { opacity: 1 }
+.p h2 { white-space: nowrap; line-height: 1 } .p p { font-size: 16px; margin-top: 6px; max-width: 46ch }
+#nom { position: fixed; left: 24px; top: 20px; font-size: 16px; font-weight: 700; background: #f1f1ef; padding: 4px 8px }
+</style></head><body><main id="mur"></main><p id="nom">Tire le mur dans tous les sens, clique une image pour entrer</p><script type="module">
+import { oeuvres, styleDe, mesure, entrer } from './commun.js'
+const mur = document.querySelector('#mur'), N = oeuvres.length, u = innerWidth < 700 ? innerWidth / 8 : innerWidth / 16
+// une composition qui se répète à l'infini : grande vue, détails agrandis, titre en très grand
+const GAB = [[0, 0, 9, 5.6], [10, 1, 4, 5], [15, 0, 6, 3.75], [22, .6, 8, 5], [1, 8, 5, 6.2], [7, 9, 8, 5], [16, 6, 5, 6], [22, 8, 7, 4.4], [0, 16.4, 7, 4.4], [8, 16, 4.4, 5.6], [13.4, 14.6, 9.6, 6], [24, 14.4, 5, 6.4]]
+const DET = [[50, 50, 1], [72, 30, 2.4], [30, 68, 2], [55, 55, 1], [42, 30, 2.6], [50, 50, 1]]
+const tours = Math.ceil(N * 2 / GAB.length), LX = 31 * u, LY = 24 * u * tours
+const P = []; for (let k = 0; k < GAB.length * tours; k++) { const g = GAB[k % GAB.length], o = oeuvres[(k * 3 + Math.floor(k / N)) % N], grand = g[2] / g[3] > 1.3, det = grand ? DET[0] : DET[1 + k % 4], e = document.createElement('div'); e.className = 'p'; const w = g[2] * u, h = g[3] * u, m = mesure(o)
+  e.innerHTML = `<div class="i" style="width:${w}px;height:${h}px"><img src="${o.image}" alt="" style="transform-origin:${det[0]}% ${det[1]}%;transform:scale(${det[2]})"><video src="${o.film}" muted loop playsinline preload="none" style="transform-origin:${det[0]}% ${det[1]}%;transform:scale(${det[2]})"></video></div>` + (grand ? `<h2 style="${styleDe(o)};font-size:${Math.min(w / m.w * 100, 1.7 * u)}px;margin-top:${u * .18}px">${o.mot}</h2><p>${o.phrase}</p>` : '')
+  mur.append(e); const q = { o, e, x: g[0] * u, y: (g[1] + 24 * Math.floor(k / GAB.length)) * u, w, h, prof: .9 + .2 * ((k * 7) % 5) / 4, v: e.querySelector('video') }; P.push(q)
+  e.onpointerenter = () => { e.classList.add('on'); q.v.play().catch(() => {}) }; e.onpointerleave = () => { e.classList.remove('on'); q.v.pause() }; e.onclick = () => { if (dist < 6) entrer(o) } }
+let x = -u * .6, y = -u * 1.1, vx = 0, vy = 0, tire = null, dist = 0, avant = 0
+mur.onpointerdown = e => { tire = { x: e.clientX, y: e.clientY }; dist = 0; mur.classList.add('tire') }; addEventListener('pointermove', e => { if (!tire) return; const dx = e.clientX - tire.x, dy = e.clientY - tire.y; dist += Math.hypot(dx, dy); x -= dx; y -= dy; vx = -dx * 60; vy = -dy * 60; tire = { x: e.clientX, y: e.clientY } }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { tire = null; mur.classList.remove('tire') })
+addEventListener('wheel', e => { vx += e.deltaX * 6; vy += e.deltaY * 6 }, { passive: true }); addEventListener('keydown', e => { const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (d) { vx += d[0] * 1400; vy += d[1] * 1400 } })
+const mod = (a, n) => ((a % n) + n) % n
+requestAnimationFrame(function f(t) { requestAnimationFrame(f); const dt = Math.min(.04, (t - avant) / 1000); avant = t; if (!tire) { x += vx * dt; y += vy * dt; const a = Math.exp(-dt * 3.6); vx *= a; vy *= a } else { vx *= .9; vy *= .9 }
+  for (const q of P) { const X = mod(q.x - x * q.prof + 10 * u, LX) - 10 * u, Y = mod(q.y - y * q.prof + 8 * u, LY) - 8 * u; q.e.style.transform = `translate3d(${X}px,${Y}px,0)`; q.e.style.visibility = X > innerWidth || Y > innerHeight ? 'hidden' : '' } })
+</script></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Essai : plongée</title><link rel="stylesheet" href="commun.css"><style>
+#scene { position: fixed; inset: 0; cursor: pointer }
+.o { position: absolute; inset: 0; will-change: transform, clip-path } .o video, .o img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.titre { position: fixed; left: 24px; bottom: 58px; white-space: nowrap; line-height: .86; pointer-events: none; will-change: transform, opacity }
+.cartel { position: fixed; right: 24px; top: 24px; width: 300px; background: #fff; color: #111; padding: 16px 18px; font-size: 17px } .cartel b { display: block; margin-top: 10px; font-weight: 750 } .cartel small { display: block; font-size: 14px; margin-top: 6px }
+#suite { position: fixed; left: 50%; translate: -50% 0; font-size: 15px; font-weight: 650; background: #fff; color: #111; padding: 4px 9px; pointer-events: none; white-space: nowrap }
+@media (max-width: 700px) { .titre { left: 14px; bottom: 74px } .cartel { left: 0; right: 0; top: 0; width: auto; font-size: 16px; padding: 12px 14px } }
+</style></head><body><main id="scene"></main><p id="suite"></p><script type="module">
+import { oeuvres, styleDe, mesure, entrer, calme } from './commun.js'
+const S = document.querySelector('#scene'), N = oeuvres.length, mod = i => ((i % N) + N) % N
+const O = oeuvres.map(o => { const e = document.createElement('div'); e.className = 'o'; e.innerHTML = `<img src="${o.image}" alt=""><video src="${o.film}" muted loop playsinline preload="none"></video>`; S.append(e)
+  const t = document.createElement('div'); t.className = 'titre'; t.style.cssText = styleDe(o) + `;color:${{ brestrasbourg: '#fff', 'tenir-la-porte': '#1B2152', 'recoudre-le-ciel': '#17130F' }[o.id] || o.encre}`; t.textContent = o.mot; document.body.append(t)
+  const c = document.createElement('div'); c.className = 'cartel'; c.innerHTML = `${o.phrase}<small>${o.technique}</small><b>Clique pour entrer</b>`; document.body.append(c); return { o, e, t, c, v: e.querySelector('video'), m: mesure(o) } })
+let p = 0, vp = 0, but = 0, avant = 0, acc = 0, repos = 0, joue = -1
+const aller = d => { but = Math.round(but) + d }
+addEventListener('wheel', e => { but += e.deltaY / 900; repos = performance.now() + 160 }, { passive: true })
+addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ' ': 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); aller(d) } else if (e.key === 'Enter') entrer(oeuvres[mod(Math.round(but))]) })
+let y0 = null; addEventListener('touchstart', e => { y0 = e.touches[0].clientY }); addEventListener('touchmove', e => { but += (y0 - e.touches[0].clientY) / 420; y0 = e.touches[0].clientY; repos = performance.now() + 160 })
+S.onclick = e => { const r = O[mod(Math.round(p) + 1)].e.getBoundingClientRect(), w = innerWidth * .15, h = innerHeight * .24; if (Math.abs(e.clientX - innerWidth / 2) < w && Math.abs(e.clientY - innerHeight * .46) < h) aller(1); else entrer(oeuvres[mod(Math.round(p))]) }
+const suite = document.querySelector('#suite')
+requestAnimationFrame(function f(t) {
+  requestAnimationFrame(f); const dt = Math.min(.04, (t - avant) / 1000); avant = t; if (t > repos) but += (Math.round(but) - but) * (1 - Math.exp(-dt * 7))
+  for (let r = dt; r > 0; r -= 1 / 240) { const h = Math.min(r, 1 / 240); vp += ((but - p) * 90 - vp * 19) * h; p += vp * h }
+  const W = innerWidth, H = innerHeight, etroit = W < 700, fw = etroit ? .52 : .25, fh = etroit ? .3 : .47, b = Math.floor(p + 1e-6), q = p - b
+  for (const x of O) x.e.style.display = 'none'
+  // une œuvre dans l'œuvre : trois niveaux emboîtés
+  for (let k = 0; k < Math.min(3, N); k++) { const x = O[mod(b + k)], d = k - q, e = x.e.style; e.display = ''; e.zIndex = k; const u = Math.max(0, d), m = u <= 1 ? u : 1, g = u <= 1 ? 1 - (3 * m * m - 2 * m * m * m) : 0, w = fw + (1 - fw) * g, h = fh + (1 - fh) * g, petit = u > 1 ? Math.max(0, 1 - (u - 1)) * 0 + Math.max(0, 2 - u) : 1
+    const cx = .5, cy = etroit ? .5 : .46, X0 = (cx - w / 2) + (0 - (cx - w / 2)) * g, Y0 = (cy - h / 2) * (1 - g), z = d <= 0 ? 1 + q * .35 : 1.0 + .0 * m
+    if (u > 1) { const s = petit; e.clipPath = `inset(${(Y0 + h / 2 * (1 - s)) * 100}% ${(1 - X0 - w + w / 2 * (1 - s)) * 100}% ${(1 - Y0 - h + h / 2 * (1 - s)) * 100}% ${(X0 + w / 2 * (1 - s)) * 100}%)` } else e.clipPath = `inset(${Y0 * 100}% ${(1 - X0 - w) * 100}% ${(1 - Y0 - h) * 100}% ${X0 * 100}%)`
+    const ech = d <= 0 ? z : .5 + .5 * g; e.transform = 'none'; for (const y of [x.v, x.e.firstChild]) { y.style.transformOrigin = `50% ${cy * 100}%`; y.style.transform = `scale(${d <= 0 ? z : Math.max(.56, ech)})` } }
+  O.forEach((x, i) => { let d = i - mod(p); if (d > N / 2) d -= N; if (d < -N / 2) d += N; const a = Math.max(0, 1 - Math.abs(d) * 2.6), s = Math.min((W - (etroit ? 28 : 48)) / x.m.w, H * (etroit ? .2 : .34) / 72) * 100; x.t.style.fontSize = s + 'px'; x.t.style.opacity = a; x.t.style.transform = `translateY(${d * 160}px)`; x.t.style.zIndex = 20; x.c.style.opacity = a; x.c.style.visibility = a ? '' : 'hidden'; x.c.style.zIndex = 21 })
+  const s = O[mod(Math.round(p) + 1)], a = 1 - Math.min(1, Math.abs(p - Math.round(p)) * 6); suite.textContent = 'Ensuite : ' + s.o.titre; suite.style.opacity = a; suite.style.zIndex = 21; suite.style.top = (etroit ? .5 : .46) * H + fh * H / 2 + 8 + 'px'
+  const j = mod(Math.round(p)); if (j !== joue) { joue = j; O.forEach((x, i) => i === j || i === mod(j + 1) ? x.v.play().catch(() => {}) : x.v.pause()) }
+})
+</script></body></html>

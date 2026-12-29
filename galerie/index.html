@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Derrière la toile</title>
+<meta name="description" content="Une galerie de petits sites sur tout et sur rien, à feuilleter comme un bac d'estampes. Chaque image s'ouvre sur un vrai site.">
+<meta name="theme-color" content="#E3E5E5">
+<meta property="og:title" content="Derrière la toile">
+<meta property="og:description" content="Des petits sites sur tout et sur rien, à feuilleter comme un bac d'estampes.">
+<meta property="og:image" content="https://2oublev.github.io/skills/partage.jpg">
+<meta property="og:url" content="https://2oublev.github.io/skills/">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="galerie">
+  <header>
+    <div class="titre"><h1>Derrière la toile</h1><p>Petits sites sur tout et sur rien. <a href="https://github.com/2oubleV/skills">Le code</a></p></div>
+    <div class="boutons"><button id="tout" type="button">Tout voir</button><button id="son" type="button">Activer le son</button></div>
+  </header>
+  <main id="scene">
+<!--estampes-->
+  </main>
+  <div id="bord"><div id="cartel">
+    <p id="phrase"></p><a id="entrer" href="./">Entrer</a>
+    <p id="detail"></p><p id="rang"></p>
+  </div></div>
+</div>
+<div id="envol" aria-hidden="true"></div>
+<div id="oeuvre"></div>
+<button id="retour" type="button" hidden>Revenir au bac</button>
+<p id="annonce" class="cache" aria-live="polite"></p>
+<script type="module" src="/src/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

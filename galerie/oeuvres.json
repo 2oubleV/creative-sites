@@ -1,0 +1,67 @@
+[
+  {
+    "id": "brestrasbourg",
+    "titre": "Brestrasbourg",
+    "phrase": "Tu étires le nom d'un village jusqu'au suivant, et la France devient un seul mot.",
+    "annee": 2026,
+    "technique": "Canvas 2D, lettres élastiques tirées d'une fonte variable",
+    "film": {
+      "cacher": "main,#partir,#son,#sources",
+      "avant": [{"wait": 500}],
+      "pendant": [{"wait": 2500}, {"key": "ArrowRight"}, {"wait": 450}, {"key": "Enter"}, {"wait": 1300}, {"key": "i"}, {"wait": 450}, {"key": "Enter"}],
+      "duree": 7
+    }
+  },
+  {
+    "id": "tenir-la-porte",
+    "titre": "Tenir la porte",
+    "phrase": "Tu tiens la porte à quelqu'un qui est encore beaucoup trop loin.",
+    "annee": 2026,
+    "technique": "Canvas 2D, son synthétisé",
+    "film": {
+      "cacher": "#son",
+      "avant": [{"wait": 1500}, {"down": [0.4, 0.55]}, {"wait": 31000}],
+      "pendant": [],
+      "duree": 6
+    }
+  },
+  {
+    "id": "recoudre-le-ciel",
+    "titre": "Recoudre le ciel",
+    "phrase": "Cette nuit-là, le ciel se déchira. Il te reste une aiguille et du fil d'or.",
+    "annee": 2026,
+    "technique": "Three.js, gravure calculée dans un shader",
+    "film": {
+      "cacher": "#son,#garder,#legende",
+      "avant": [{"wait": 4600}, {"key": "Space"}, {"wait": 1300}, {"key": "Space"}, {"wait": 1300}, {"key": "Space"}, {"wait": 2600}],
+      "pendant": [{"key": "Space"}, {"wait": 1500}, {"key": "Space"}, {"wait": 1500}, {"key": "Space"}],
+      "duree": 6
+    }
+  },
+  {
+    "id": "plein-phares",
+    "titre": "Plein phares",
+    "phrase": "Tu éclaires une phrase sur des panneaux d'autoroute, et tu vois comment une IA comprend un mot.",
+    "annee": 2026,
+    "technique": "Three.js, vraies réponses du modèle CamemBERT",
+    "film": {
+      "cacher": "#son,#touches,#fil,#demi",
+      "avant": [{"wait": 1200}, {"key": "Enter"}, {"wait": 5000}],
+      "pendant": [{"move": [0.15, 0.3]}, {"wait": 900}, {"move": [0.8, 0.25]}, {"wait": 900}, {"move": [0.5, 0.4]}, {"wait": 900}, {"move": [0.25, 0.35]}],
+      "duree": 6
+    }
+  },
+  {
+    "id": "nonpareilles",
+    "titre": "Nonpareilles",
+    "phrase": "Tu secoues une cloche pleine de perles de sucre, et elles retombent en gâteau : comment une IA fabrique une image.",
+    "annee": 2026,
+    "technique": "Three.js, un petit modèle de diffusion dans des shaders",
+    "film": {
+      "cacher": "#son,#aide,#touches,#fil,#enseigne,#etagere,#carte",
+      "avant": [{"wait": 1500}, {"key": "Space"}, {"wait": 2500}],
+      "pendant": [{"down": [0.5, 0.5]}, {"wait": 1800}, {"up": true}],
+      "duree": 6
+    }
+  }
+]

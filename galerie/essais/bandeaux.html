@@ -1,0 +1,36 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Essai : bandeaux</title><link rel="stylesheet" href="commun.css"><style>
+#mur { position: fixed; inset: 0 0 42px; overflow: hidden; cursor: pointer }
+.b { position: absolute; left: 0; width: 100%; overflow: hidden; top: 0; will-change: transform }
+.b .t { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0 0; line-height: 1; will-change: transform }
+.b .f { position: absolute; left: 0; right: 0; overflow: hidden } .b video, .b .f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--y, 50%) }
+.b .c { position: absolute; left: 0; bottom: 0; background: #fff; color: #111; padding: 14px 18px; max-width: 420px; font-size: 17px } .b .c b { display: inline-block; margin-top: 8px; border-bottom: 2px solid; font-weight: 750 }
+@media (max-width: 700px) { .b .c { max-width: 100%; right: 0; font-size: 16px; padding: 12px 14px } }
+</style></head><body><main id="mur"></main><script type="module">
+import { oeuvres, mesure, styleDe, entrer, calme } from './commun.js'
+const mur = document.querySelector('#mur'), N = oeuvres.length
+const B = oeuvres.map((o, i) => { const e = document.createElement('a'); e.className = 'b'; e.href = `/${o.id}/`; e.style.cssText = `background:${o.fond};color:${o.encre};--y:${o.y ?? 50}%`; e.innerHTML = `<span class="t" style="${styleDe(o)}">${o.mot}</span><div class="f"><img src="${o.image}" alt=""><video src="${o.film}" muted loop playsinline preload="none"></video><p class="c">${o.phrase}<br><b>Entrer</b></p></div>`; mur.append(e); return { o, e, t: e.children[0], f: e.children[1], v: e.querySelector('video'), m: mesure(o), h: 0, vh: 0 } })
+let actif = 0, W, H, defil = 0, cible = 0
+const pose = () => { W = innerWidth; H = innerHeight - 42 }; addEventListener('resize', pose); pose()
+const choisir = i => { if (i === actif) return; actif = i; B.forEach((b, j) => { if (j === i) b.v.play().catch(() => {}); else b.v.pause() }) }
+B.forEach((b, i) => { b.e.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') choisir(i) }); b.e.addEventListener('click', e => { if (i !== actif) { e.preventDefault(); choisir(i) } }); b.e.addEventListener('focus', () => choisir(i)) })
+let acc = 0; addEventListener('wheel', e => { acc += e.deltaY; if (Math.abs(acc) > 60) { choisir(Math.max(0, Math.min(N - 1, actif + Math.sign(acc)))); acc = 0 } }, { passive: true })
+addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); choisir((actif + d + N) % N) } else if (e.key === 'Enter') entrer(oeuvres[actif]) })
+let y0 = null; addEventListener('touchstart', e => { y0 = e.touches[0].clientY }); addEventListener('touchmove', e => { const d = y0 - e.touches[0].clientY; if (Math.abs(d) > 46) { choisir(Math.max(0, Math.min(N - 1, actif + Math.sign(d)))); y0 = e.touches[0].clientY } })
+B[0].v.play().catch(() => {}); let avant = 0
+requestAnimationFrame(function f(t) {
+  requestAnimationFrame(f); const dt = Math.min(.04, (t - avant) / 1000); avant = t
+  const vus = Math.min(N, 7), film = W < 700 ? H * .5 : H * .46, petit = (H - film) / (vus + .9) // les titres se tassent autour de celui qui s'ouvre
+  let y = -defil, yA = 0
+  B.forEach((b, i) => { const titre = i === actif ? petit * 1.9 : petit, but = titre + (i === actif ? film : 0); b.but = but; for (let r = dt; r > 0; r -= 1 / 240) { const q = Math.min(r, 1 / 240); b.vh += ((but - b.h) * 150 - b.vh * (calme ? 24.5 : 17)) * q; b.h += b.vh * q } if (i === actif) yA = y; b.y = y; y += b.h })
+  if (N > 7) { const A = B.slice(0, actif).reduce((s, b) => s + b.but, 0); cible = Math.max(0, Math.min(B.reduce((s, b) => s + b.but, 0) - H, A - petit * 2)); defil += (cible - defil) * (1 - Math.exp(-dt * 9)) }
+  for (const b of B) {
+    if (b.y > H || b.y + b.h < 0) { b.e.style.visibility = 'hidden'; continue } b.e.style.visibility = ''
+    const ouvert = Math.max(0, Math.min(1, (b.h - petit) / (film + petit * .9))), ht = petit * (1 + .9 * ouvert), mg = W < 700 ? 8 : 14, k = (W - mg * 2) / b.m.w, enc = b.m.haut + b.m.bas, ky = (ht - Math.min(18, petit * .22)) / enc
+    b.e.style.transform = `translateY(${b.y}px)`; b.e.style.height = b.h + 1 + 'px'
+    b.t.style.fontSize = '100px'; b.t.style.lineHeight = '100px'
+    if (b.base === undefined) { const s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:1px;height:0'; b.t.append(s); const tr = b.t.style.transform; b.t.style.transform = 'none'; b.base = s.getBoundingClientRect().bottom - b.t.getBoundingClientRect().top; b.t.style.transform = tr; s.remove() }
+    b.t.style.transform = `translate(${mg}px,${(ht - enc * ky) / 2 - (b.base - b.m.haut) * ky}px) scale(${k},${ky})`
+    b.f.style.top = ht + 'px'; b.f.style.height = Math.max(0, b.h - ht) + 'px'
+  }
+})
+</script></body></html>
