@@ -1,6 +1,6 @@
 import { E, calme } from './oeuvres.js'
 // Un seul film tourne à la fois. Les voisins gardent le leur en pause, les autres le rendent.
-export function grande(e) { if (e.grande) return; e.grande = true; const im = new Image(); im.onload = () => { e.img.src = im.src }; im.src = `./films/${e.id}.jpg` }
+export function grande(e) { if (e.grande) return; e.grande = true; const im = new Image(); im.src = `./films/${e.id}.jpg`; im.decode().then(() => { e.img.src = im.src; dispatchEvent(new Event('image')) }, () => {}) }
 let actuel = null
 export function jouer(e, proches = []) {
   if (calme || document.hidden) e = null
