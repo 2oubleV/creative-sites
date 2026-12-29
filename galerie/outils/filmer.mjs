@@ -15,7 +15,7 @@ import { homedir, tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 
 const ici = dirname(fileURLToPath(import.meta.url)), galerie = join(ici, '..'), sites = join(galerie, '..')
-const { chromium } = createRequire(join(sites, '../skills/creative/creative-review/scripts/play.mjs'))('playwright-core')
+const { chromium } = createRequire(join(homedir(), '.claude/skills/creative-review/scripts/play.mjs'))('playwright-core')
 const L = 1280, H = 800, IPS = 24, FONDU = .6
 const args = process.argv.slice(2), controle = args.includes('--controle'), voulus = args.filter(a => !a.startsWith('--'))
 const oeuvres = JSON.parse(await readFile(join(galerie, 'oeuvres.json'), 'utf8')).filter(o => !voulus.length || voulus.includes(o.id))
