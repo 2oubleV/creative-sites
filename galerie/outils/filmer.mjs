@@ -66,7 +66,7 @@ for (const o of oeuvres) {
   const boucle = `[0]split[a][b];[a]trim=${FONDU}:${duree + FONDU},setpts=PTS-STARTPTS,fps=${IPS}[c];[b]trim=0:${FONDU},setpts=PTS-STARTPTS,fps=${IPS}[d];[c][d]xfade=transition=fade:duration=${FONDU}:offset=${duree - FONDU},format=yuv420p[v]`
   const sortie = join(galerie, 'public/films', o.id)
   ff('-i', join(tmp, 'brut.mp4'), '-filter_complex', boucle, '-map', '[v]', '-an', '-c:v', 'libx264', '-profile:v', 'main', '-preset', 'veryslow', '-crf', '26', '-maxrate', '4500k', '-bufsize', '9000k', '-g', '48', '-movflags', '+faststart', sortie + '.mp4')
-  // deux images fixes prises au même instant : la grande pour l'estampe de devant, la petite pour la vue d'ensemble
+  // deux images fixes prises au même instant : la grande pour l'présentation, la petite pour la vue d'ensemble
   const pose = String(film.pose ?? duree / 2)
   ff('-ss', pose, '-i', sortie + '.mp4', '-frames:v', '1', '-q:v', '3', sortie + '.jpg')
   ff('-ss', pose, '-i', sortie + '.mp4', '-frames:v', '1', '-vf', 'scale=480:-1:flags=lanczos', '-q:v', '4', sortie + '-petit.jpg')

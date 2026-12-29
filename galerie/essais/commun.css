@@ -1,9 +1,0 @@
-@font-face { font-family: Flex; src: url(fontes/flex.woff2); font-weight: 100 1000; font-stretch: 25% 151% }
-@font-face { font-family: Any; src: url(fontes/anybody.woff2); font-weight: 100 900; font-stretch: 50% 150% }
-@font-face { font-family: Fell; src: url(fontes/fell.woff2) }
-@font-face { font-family: Doto; src: url(fontes/doto.woff2) }
-@font-face { font-family: Bodoni; src: url(fontes/bodoni.woff2) }
-* { box-sizing: border-box; margin: 0; padding: 0 }
-html, body { height: 100%; overflow: hidden; background: #0c0c0c; color: #fff; font: 500 16px/1.35 Flex, sans-serif; overscroll-behavior: none; user-select: none; -webkit-user-select: none }
-a { color: inherit; text-decoration: none } video, img { display: block; -webkit-user-drag: none }
-#choix { position: fixed; z-index: 1000; left: 0; right: 0; bottom: 0; height: 42px; display: flex; justify-content: center; background: #fff; color: #111; font-size: 15px; font-weight: 650 } #choix a { padding: 11px 18px 0; white-space: nowrap } #choix a.ici { background: #111; color: #fff }

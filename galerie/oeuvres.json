@@ -5,6 +5,7 @@
     "phrase": "Tu étires le nom d'un village jusqu'au suivant, et la France devient un seul mot.",
     "annee": 2026,
     "technique": "Canvas 2D, lettres élastiques tirées d'une fonte variable",
+    "style": { "police": "Roboto Flex Variable", "graisse": 900, "largeurs": [25, 151], "capitales": true, "fond": "#5C8BFF", "encre": "#111111", "cadrage": 16 },
     "film": {
       "cacher": "main,#partir,#son,#sources",
       "avant": [{"wait": 500}],
@@ -18,6 +19,7 @@
     "phrase": "Tu tiens la porte à quelqu'un qui est encore beaucoup trop loin.",
     "annee": 2026,
     "technique": "Canvas 2D, son synthétisé",
+    "style": { "police": "Anybody Variable", "graisse": 850, "largeurs": [50, 150], "capitales": true, "fond": "#FFD84A", "encre": "#1B2152", "cadrage": 52 },
     "film": {
       "cacher": "#son",
       "avant": [{"wait": 1500}, {"down": [0.4, 0.55]}, {"wait": 31000}],
@@ -31,6 +33,7 @@
     "phrase": "Cette nuit-là, le ciel se déchira. Il te reste une aiguille et du fil d'or.",
     "annee": 2026,
     "technique": "Three.js, gravure calculée dans un shader",
+    "style": { "police": "IM Fell Great Primer", "graisse": 400, "italique": true, "fond": "#EDE3CD", "encre": "#17130F", "cadrage": 40 },
     "film": {
       "cacher": "#son,#garder,#legende",
       "avant": [{"wait": 4600}, {"key": "Space"}, {"wait": 1300}, {"key": "Space"}, {"wait": 1300}, {"key": "Space"}, {"wait": 2600}],
@@ -44,6 +47,7 @@
     "phrase": "Tu éclaires une phrase sur des panneaux d'autoroute, et tu vois comment une IA comprend un mot.",
     "annee": 2026,
     "technique": "Three.js, vraies réponses du modèle CamemBERT",
+    "style": { "police": "Doto", "graisse": 900, "capitales": true, "fond": "#0B0E16", "encre": "#FF9A1A", "cadrage": 48 },
     "film": {
       "cacher": "#son,#touches,#fil,#demi",
       "avant": [{"wait": 1200}, {"key": "Enter"}, {"wait": 5000}],
@@ -57,6 +61,7 @@
     "phrase": "Tu secoues une cloche pleine de perles de sucre, et elles retombent en gâteau : comment une IA fabrique une image.",
     "annee": 2026,
     "technique": "Three.js, un petit modèle de diffusion dans des shaders",
+    "style": { "police": "Bodoni Moda", "graisse": 500, "italique": true, "fond": "#4A2039", "encre": "#F3C9CF", "cadrage": 46 },
     "film": {
       "cacher": "#son,#aide,#touches,#fil,#enseigne,#etagere,#carte",
       "avant": [{"wait": 1500}, {"key": "Space"}, {"wait": 2500}],
