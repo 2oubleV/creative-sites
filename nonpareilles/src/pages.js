@@ -58,7 +58,7 @@ export function pages(modele, perles) {
       corps: `
         <p>Après une secousse complète, il ne reste <b>rien</b> de l’ancien gâteau : seulement du hasard. C’est l’<b>étiquette</b> qui décide de la suite. À chaque pas, le réseau la lit et penche un peu de son côté.</p>
         <p>Dans un générateur d’images, l’étiquette est la phrase que vous tapez (le « prompt »).</p>
-        <p class="note">La touche <kbd>R</kbd> rejoue exactement la même secousse. Même hasard et même étiquette : même gâteau, à la perle près. Ce hasard de départ a un nom, la « graine » (seed).</p>`,
+        <p class="note"><span class="au-clavier">La touche <kbd>R</kbd> rejoue exactement la même secousse. </span>Même hasard et même étiquette : même gâteau, à la perle près. Ce hasard de départ a un nom, la « graine » (seed).</p>`,
       suite: 'Étape suivante : secouer moins fort.',
       oui: 'Continuer',
     },

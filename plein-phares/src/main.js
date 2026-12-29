@@ -11,7 +11,8 @@ const canvas = $('route'), led = $('led'), temoin = $('temoin'), bSon = $('son')
 const page = $('page'), pOui = $('page-oui'), pNon = $('page-non'), fil = $('fil'), mots = $('mots')
 await Promise.all([document.fonts.load('800 150px Overpass'), document.fonts.load('900 120px Doto')]).catch(() => {})
 
-const stage = createStage(canvas, { maxDpr: 2, fov: 36 })
+let stage
+try { stage = createStage(canvas, { maxDpr: 2, fov: 36 }) } catch (e) { $('secours').hidden = false; throw e } // pas de WebGL : une phrase et une image
 const S = creerScene(stage, TABLEAUX), { U } = S
 const P = stage.pointer; P.x = P.sx = 0; P.y = P.sy = -.2
 const borne = (v, a, b) => Math.min(b, Math.max(a, v)), tactile = matchMedia('(pointer: coarse)').matches
@@ -24,7 +25,9 @@ const GARDE = .8 // secondes pendant lesquelles un panneau reste allumé après 
 const J = { etat: 'noir', k: 0, t: 0, z: 170, x: 0, vx: 0, cote: 0, tenu: 0, trouves: [0, 0], depuis: 0, appel: 0, tenir: 0, leve: 0, plein: 0, allume: -1, trajet: null, bits: -1, vus: new Set(), dit: {}, touches: {}, etage: -1, bout: 0 }
 const file = []
 const apres = (d, fn) => file.push({ t: d, fn })
-function dire(texte) { if (led.textContent === texte) return; led.textContent = texte; led.classList.remove('change'); void led.offsetWidth; led.classList.add('change') }
+// une espace insécable avant « : ? ! » et dans les guillemets : aucun signe ne part seul à la ligne
+const soude = t => t.replace(/« /g, '«\u00a0').replace(/ (?=[»:?!])/g, '\u00a0')
+function dire(texte) { texte = soude(texte); if (led.textContent === texte) return; led.textContent = texte; led.classList.remove('change'); void led.offsetWidth; led.classList.add('change') }
 const nomme = signes => signes.map(s => `« ${TABLEAUX[J.k].blocs[s.bloc].replace(/[,.]/g, '').toUpperCase()} »`).join(' + ')
 // l'indice dit les mots à éclairer, et au clavier la touche de chacun
 const essai = bons => `ESSAYEZ : ${nomme(bons)}${tactile ? '' : ` (TOUCHE${bons.length > 1 ? 'S' : ''} ${bons.map(s => S.T[J.k].contexte.indexOf(s) + 1).join(' + ')})`}`
@@ -36,8 +39,8 @@ let pageOuverte = null, ZQSD = 'Z Q S D'
 navigator.keyboard?.getLayoutMap?.().then(m => { ZQSD = ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map(c => (m.get(c) ?? '').toUpperCase()).join(' ').trim() || ZQSD; const z = $('zqsd'); if (z) z.textContent = ZQSD }).catch(() => {})
 function ouvrirPage(id, { oui, echap, reprise = false } = {}) {
   const p = PAGES[id]; pageOuverte = { oui, echap: echap ?? oui }
-  $('page-sur').textContent = p.sur; $('page-titre').textContent = p.titre; $('page-corps').innerHTML = p.corps
-  $('page-suite').textContent = p.suite ?? ''; $('page-suite').hidden = reprise || !p.suite
+  $('page-sur').textContent = p.sur; $('page-titre').textContent = soude(p.titre); $('page-corps').innerHTML = soude(p.corps)
+  $('page-suite').textContent = soude(p.suite ?? ''); $('page-suite').hidden = reprise || !p.suite
   pOui.textContent = reprise ? p.reprise : p.oui; pOui.append(' ', Object.assign(document.createElement('kbd'), { textContent: 'Espace' }))
   pNon.hidden = !p.non || reprise; pNon.textContent = p.non ?? ''
   const z = $('zqsd'); if (z) z.textContent = ZQSD
@@ -100,8 +103,10 @@ function indice() {
 function rejouer() { file.length = 0; demi.hidden = true; sons.reprendre(); demarrer(); canvas.focus({ preventScroll: true }) }
 
 // ---------- Le déroulé ----------
+// Au doigt et au clavier, rien ne ramène le faisceau : on le repose sur la route avant chaque phrase, sinon il allume un sens tout seul.
+const reposer = () => { if (tactile || document.body.classList.contains('clavier')) { P.x = 0; P.y = -.8 } }
 function demarrer() {
-  son.unlock().then(() => { sons.contact() })
+  son.unlock().then(() => { sons.contact() }); reposer()
   J.etat = 'arrive'; J.allume = 0; dire(''); portique(-150)
   S.T.forEach(t => { if (t.cible.mat.uniforms.uX) t.cible.mat.uniforms.uX.value = 0; t.cible.led?.ecrire('') })
   rouler(depart(), 0, stage.reducedMotion ? .01 : 4.6, x => 1 - (1 - x) ** 3, () => entrer(0))
@@ -112,7 +117,7 @@ function entrer(k) {
   apres(.9, () => dire(TABLEAUX[k].question))
 }
 function partir(k) {
-  J.etat = 'trajet'; dire(''); S.T[J.k].contexte.forEach(s => { s.garde = 0 })
+  J.etat = 'trajet'; dire(''); reposer(); S.T[J.k].contexte.forEach(s => { s.garde = 0 })
   const cible = S.T[k].z
   if (stage.reducedMotion) { fondu('#05070D', () => { J.z = cible; S.placerSignaux(cible - 150); fermer(); entrer(k) }); return }
   rouler(J.z, cible, 5.4, x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, () => entrer(k), () => { S.placerSignaux(cible - 150); fermer() })

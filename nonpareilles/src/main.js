@@ -14,7 +14,8 @@ const DUREE = 2, PAS = 30, PLEIN = .93, ZONE = [.15, .45]   // secondes pour une
 const requete = new URLSearchParams(location.search)
 const [modele, tampon] = await Promise.all([fetch('./modele.json').then(r => r.json()), fetch('./modele.bin').then(r => r.arrayBuffer())])
 const poids = new Float32Array(tampon)
-const stage = createStage($('scene'), { fov: 22, maxDpr: 2 })
+let stage
+try { stage = createStage($('scene'), { fov: 22, maxDpr: 2 }) } catch (e) { $('secours').hidden = false; throw e } // pas de WebGL du tout
 const cote = +requete.get('p') || (tactile || Math.min(innerWidth, innerHeight) < 600 ? 96 : 128)
 const R = creerReseau(stage.renderer, modele, poids, cote)
 if (!R) { $('secours').hidden = false; throw new Error('rendu en nombres flottants indisponible') }
@@ -179,12 +180,13 @@ function majTexte() {
   if (J.etat === 'secoue') c = J.etape === 2 ? 'Relâchez dans la zone dorée.' : J.d < 1 ? 'Encore, jusqu’au bout de la jauge…' : 'Relâchez !'
   else if (J.etat === 'retombe') c = J.premier ? 'Le réseau fait retomber les perles…' : 'Le réseau retire le hasard, pas à pas.'
   else if (J.indice) c = J.indice
+  else if (J.attente) c = 'Voilà, c’est réussi.'   // la page arrive : ne pas redonner une consigne déjà suivie
   else if (J.etape === 3 && J.vu0 && !J.vuMax) c = SUITE_INSISTANCE[court]
   else if (J.etape === 3 && J.vuMax && !J.vu0) c = SUITE_INSISTANCE_0[court]
   else c = CONSIGNES[J.etape][court]
   const hasard = J.etat === 'secoue' ? Math.acos(Math.min(1, Math.cos(J.d * Math.PI / 2) * Math.cos(R.niveau * Math.PI / 2))) / (Math.PI / 2) : R.niveau
   const pc = Math.round(hasard * 100)
-  const etat = J.etat === 'secoue' ? `${pc} % de hasard` : J.etat === 'retombe' ? `Pas ${Math.min(J.pasTotal, (R.cours ? R.cours.pas : J.pasTotal) + 1)} sur ${J.pasTotal} · ${pc} % de hasard` : 'Plus de hasard : le gâteau est servi'
+  const etat = J.etat === 'secoue' ? `${pc} % de hasard` : J.etat === 'retombe' ? `Pas ${Math.min(J.pasTotal, (R.cours ? R.cours.pas : J.pasTotal) + 1)} sur ${J.pasTotal} · ${pc} % de hasard` : '0 % de hasard : le gâteau est servi'
   $('niveau').style.width = pc + '%'
   const cle = c + '|' + etat + '|' + J.etat
   if (cle === dernierTexte) return
@@ -198,11 +200,13 @@ function majTexte() {
 // ---------- Les pages ----------
 const page = $('page'), pOui = $('page-oui'), pNon = $('page-non')
 let apres = null
+// une espace insécable avant « : ; ? ! » et dans les guillemets : aucun signe ne part seul à la ligne
+const soude = t => t.replace(/« /g, '«\u00a0').replace(/ (?=[»:;?!])/g, '\u00a0')
 function ouvrirPage(id, { oui, non, echap, reprise } = {}) {
   const p = PAGES[id]; if (page.open) page.close()
   fin()
-  $('page-sur').textContent = p.sur; $('page-titre').textContent = p.titre; $('page-corps').innerHTML = p.corps
-  $('page-suite').textContent = reprise ? '' : p.suite || ''; $('page-suite').hidden = reprise || !p.suite
+  $('page-sur').textContent = p.sur; $('page-titre').textContent = soude(p.titre); $('page-corps').innerHTML = soude(p.corps)
+  $('page-suite').textContent = reprise ? '' : soude(p.suite || ''); $('page-suite').hidden = reprise || !p.suite
   pOui.textContent = reprise ? p.reprise : p.oui; pNon.hidden = reprise || !p.non; pNon.textContent = p.non || ''
   apres = { oui, non, echap: echap || oui }
   J.pause = true; page.showModal(); page.querySelector('.feuille').scrollTop = 0; pOui.focus()

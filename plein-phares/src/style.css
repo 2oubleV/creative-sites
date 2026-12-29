@@ -27,7 +27,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #temoin.allume { color: var(--bleu); filter: drop-shadow(0 0 8px rgba(60, 130, 255, .95)); }
 button:focus-visible { outline: 2px solid var(--diode); outline-offset: 0; }
 .cache { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
-.sans { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; padding: 2rem; text-align: center; font-size: 1.3rem; background: var(--nuit); }
+.sans { position: fixed; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 2rem; text-align: center; font-size: 1.3rem; background: var(--nuit); }
+.sans[hidden] { display: none; }
+.sans img { width: min(560px, 86vw, 90vh); }
 @media (max-width: 560px) { #bord { grid-template-columns: 40px 1fr 44px; gap: 6px; } #temoin { width: 40px; padding: 8px; } #demi { position: absolute; right: 12px; bottom: calc(100% - 18px); } #son { grid-column: 3; } #led { font-size: 15px; } :root { --bord: clamp(116px, 19vh, 160px); } }
 @media (max-width: 360px) { #led { font-size: 14px; letter-spacing: .03em; } }
 @media (prefers-reduced-motion: reduce) { #led.change, #son.appel { animation: none; } #temoin.attend { animation: none; color: #3A62B4; } }
@@ -63,7 +65,7 @@ dialog#page::backdrop { background: rgba(5, 7, 13, .8); }
 .panneau .suite { padding: 11px 15px 9px; border-left: 5px solid #FFD23F; border-radius: 4px 10px 10px 4px; background: rgba(5, 7, 13, .3); font-weight: 800; }
 .panneau .suite[hidden] { display: none; }
 /* le bouton reste en vue même quand la page est plus haute que l'écran */
-.actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin: 0 -6px; padding: 18px 6px 10px; background: linear-gradient(rgba(13, 74, 158, 0), var(--panneau) 16px); }
+.actions { position: sticky; bottom: -1px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin: 0 -6px; padding: 18px 6px 10px; background: linear-gradient(rgba(13, 74, 158, 0), var(--panneau) 16px); }
 .actions button { padding: 12px 22px 9px; border: 3px solid var(--creme); border-radius: 12px; font: 800 19px/1.2 Overpass, sans-serif; color: var(--creme); }
 #page-oui { background: var(--creme); color: var(--nuit); } .actions button { background-color: var(--panneau); } #page-oui { background-color: var(--creme); } #page-oui kbd { margin-left: 8px; font-size: 14px; } .actions button[hidden] { display: none; }
 .actions button:focus-visible, #aide:focus-visible, .mot:focus-visible { outline: 3px solid #FFD23F; outline-offset: 3px; }

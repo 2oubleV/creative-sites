@@ -13,7 +13,9 @@ function placer() {
 }
 placer()
 couture.garde = .122 / plan.long + .012
-const S = creerScene($('gravure'), couture), { stage, U } = S, calme = () => stage.reducedMotion
+let S
+try { S = creerScene($('gravure'), couture) } catch (e) { $('secours').hidden = false; throw e } // pas de WebGL : une phrase et une image
+const { stage, U } = S, calme = () => stage.reducedMotion
 const libre = creerCorde(24), amarre = creerCorde(18), oiseaux = []
 const j = { phase: 'intro', t: 0, temps: 0, ancre: null, faits: 0, pour: 0, choc: 0, oeil: 0, paupiere: 0, paupCible: 0, regard: { x: 0, y: 0 }, doigts: null, piqures: 0, vus: false, jour: 0, bouton: { x: 0, y: 0, r: 0, points: 0, vy: 0 }, vent: 0, ventCible: .15, demo: false, defait: 0, fini: 0, tourne: 0 }
 const ai = { x: .5, y: -.2, vx: 0, vy: 0, angle: .7, appui: false, tactile: false, souris: null, auto: null, bout: null }
@@ -43,7 +45,8 @@ function piquer(p, debut) {
   const pris = () => couture.points.some(q => Math.abs(q.t - milieu) < .032)
   if (pris()) { const g = couture.plusGrand(); if (couture.beance > .01 && Math.abs(g - milieu) < .08) milieu = g } // presque bon : on aide
   if (pris()) { j.ancre = { cote, t }; sons.refus(); if (Math.abs(milieu - TB) < garde * 1.2) { j.paupiere = 0; choc(.2); if (j.vus) dire('L\'œil n\'aima pas qu\'on le pique.') } return }
-  faireUnPoint(milieu, avant.t, t, avant.cote); j.ancre = { cote, t: borne(t, milieu - .035, milieu + .035) }; j.pour++; j.inactif = 0
+  const glisse = milieu - (avant.t + t) / 2 // le point entier glisse avec son milieu : aucun bout ne mord sur le bouton
+  faireUnPoint(milieu, avant.t + glisse, t + glisse, avant.cote); j.ancre = { cote, t: borne(t, milieu - .035, milieu + .035) }; j.pour++; j.inactif = 0
 }
 function coudreBouton() { if (j.bouton.points >= 2 || j.t - (j.bouton.dernier ?? -9) < .35) return; j.bouton.dernier = j.t; j.bouton.points++; sons.point(14 + j.bouton.points * 2); choc(.8); if (j.bouton.points === 2) { j.phase = 'aube'; j.t = 0 } }
 function piquerDoigts() { j.doigts.pique = true; j.doigts.fuite = 0; j.piqures++; sons.aie(); choc(1.4); envoler(14); j.paupCible = -.1; setTimeout(() => { j.paupCible = .8 }, 900); dire('Il y eut un « aïe » grand comme une vallée.') }

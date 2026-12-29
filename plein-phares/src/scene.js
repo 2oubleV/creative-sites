@@ -98,7 +98,8 @@ export function creerScene(stage, tableaux) {
   function disposer() {
     portrait = camera.aspect < .8
     camera.fov = portrait ? 54 : camera.aspect < 1.25 ? 44 : 36; camera.rotation.set(portrait ? .2 : .145, 0, 0); camera.updateProjectionMatrix()
-    const demi = rad(camera.fov / 2), ouv = portrait ? Math.atan(Math.tan(demi) * camera.aspect) * .5 : rad(6.6)
+    const large = portrait ? Math.min(camera.aspect, .58) : camera.aspect // sur tablette debout : ni panneaux qui se couvrent, ni faisceau qui mord sur le voisin
+    const demi = rad(camera.fov / 2), ouv = portrait ? Math.atan(Math.tan(demi) * large) * .5 : rad(6.6)
     U.uCos.value.set(Math.cos(ouv), Math.cos(ouv * .22))
     let n = FIXES + 3
     for (const t of T) {
@@ -108,7 +109,7 @@ export function creerScene(stage, tableaux) {
         const [x, y, w] = cases[i], D = 58 + 46 * THREE.MathUtils.clamp((y + .4) / 1.3, 0, 1) // plus bas à l'écran, plus près : aucun poteau ne passe devant un mot
         r.set(x, y, .5).unproject(oeil).sub(oeil.position).normalize(); const d = D / -r.z, prof = D * Math.cos(camera.rotation.x) + (r.y * d) * Math.sin(camera.rotation.x)
         s.mesh.position.copy(oeil.position).addScaledVector(r, d)
-        const W = w * prof * Math.tan(demi) * camera.aspect, H = W / s.ratio; s.mesh.scale.set(W, H, 1); s.hw = W / 2; s.hh = H / 2
+        const W = w * prof * Math.tan(demi) * large, H = W / s.ratio; s.mesh.scale.set(W, H, 1); s.hw = W / 2; s.hh = H / 2
         const bas = s.centre.y - s.hh, e = .3 + W * .022
         if (W > 7) { poser(n++, s.centre.x - W * .3, bas / 2, s.centre.z - .5, e, bas, e); poser(n++, s.centre.x + W * .3, bas / 2, s.centre.z - .5, e, bas, e) }
         else poser(n++, s.centre.x, bas / 2, s.centre.z - .5, e, bas, e)

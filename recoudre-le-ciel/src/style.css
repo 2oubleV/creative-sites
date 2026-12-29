@@ -19,5 +19,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #garder[hidden] { display: none; }
 button:focus-visible { outline: 3px solid var(--or); outline-offset: 0; }
 .cache { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
-.sans { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; padding: 2rem; text-align: center; font-size: 1.6rem; background: var(--papier); }
+.sans { position: fixed; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 2rem; text-align: center; font-size: 1.6rem; background: var(--papier); }
+.sans[hidden] { display: none; }
+.sans img { width: min(560px, 86vw, 90vh); }
 @media (max-width: 560px) { #legende { left: 18px; right: 66px; text-align: left; } }
