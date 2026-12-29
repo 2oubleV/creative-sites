@@ -1,0 +1,61 @@
+:root { --terre: #ECEFF1; --encre: #111; --jaune: #E6FF2A; --bleu: #5C8BFF; --rose: #FF4FA3; font-family: "Roboto Flex Variable", sans-serif; color: var(--encre); background: var(--terre) }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none }
+[hidden] { display: none !important }
+#carte { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; -webkit-user-select: none; user-select: none }
+#carte:focus-visible { box-shadow: inset 0 0 0 4px var(--encre) }
+main { position: fixed; left: 28px; top: 24px; width: 300px; pointer-events: none }
+main button { pointer-events: auto }
+h1 { font-size: 17px; font-weight: 800; font-stretch: 125% }
+#regle { font-size: 19px; line-height: 1.34; margin-top: 10px; font-weight: 500 }
+#ou { margin-top: 24px }
+h2 { font-size: 38px; line-height: 1.04; font-weight: 900; font-stretch: 75%; overflow-wrap: anywhere }
+h2.long { font-size: 28px }
+mark { background: var(--jaune); color: inherit }
+.impasse mark { background: var(--rose) }
+#lieu { font-size: 15px; margin-top: 5px }
+#phrase { font-size: 17px; line-height: 1.38; margin-top: 12px; font-weight: 600 }
+#mers { list-style: none; margin-top: 18px; font-size: 15px; font-weight: 600 }
+#mers li { margin-top: 5px; width: fit-content; padding-right: 5px }
+#mers li::before { content: "≈"; display: inline-block; width: 22px; text-align: center; font-weight: 800 }
+#mers li.oui { background: var(--jaune) } #mers li.oui::before { content: "✓" }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
+button, input, a.plein { font: 700 15px "Roboto Flex Variable", sans-serif; color: var(--encre); background: var(--terre); border: 2px solid var(--encre); border-radius: 4px; height: 42px; padding: 0 14px; cursor: pointer }
+button:hover { background: var(--jaune) }
+button:active { transform: translateY(2px) }
+button.plein, a.plein { background: var(--encre); color: #fff }
+button.plein:hover, a.plein:hover { background: var(--jaune); color: var(--encre) }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px }
+#touches { font-size: 14px; line-height: 1.9; margin-top: 14px } kbd { font: 700 14px "Roboto Flex Variable", sans-serif; border: 1.5px solid var(--encre); border-radius: 3px; padding: 0 5px }
+.fin #touches { display: none }
+@media (pointer: coarse), (max-width: 759px), (max-height: 700px) { #touches { display: none } }
+#partir { position: fixed; left: 28px; bottom: calc(var(--bande) + 20px); display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700 }
+#depart { width: 168px; cursor: text; font-weight: 600; font-size: 16px }
+#depart::placeholder { color: #4c5459; opacity: 1 }
+#propositions { position: absolute; left: 0; bottom: 48px; width: 300px; list-style: none; background: #fff; border: 2px solid var(--encre); border-radius: 4px; overflow: hidden }
+#propositions li { padding: 10px 12px; font-size: 16px; cursor: pointer }
+#propositions span { font-weight: 400; font-size: 14px }
+#propositions li:hover, #propositions li[aria-selected=true] { background: var(--jaune) }
+#son { position: fixed; right: 20px; top: 20px }
+#sources { position: fixed; right: 20px; bottom: calc(var(--bande) + 12px); font-size: 14px; color: var(--encre); text-decoration-thickness: 1px; text-underline-offset: 3px }
+a.plein { display: inline-flex; align-items: center; text-decoration: none }
+dialog { margin: auto; border: 0; background: none; max-width: none; max-height: none } dialog::backdrop { background: rgb(17 17 17 / .72) }
+dialog img { display: block; height: min(calc(100dvh - 130px), calc((100vw - 40px) * 1.4)); aspect-ratio: 5 / 7 } dialog .boutons { justify-content: center }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.sans { position: fixed; inset: 0; background: var(--terre); padding: 8vmin; font-size: 22px } .sans img { display: block; width: 100%; max-width: 900px; margin-top: 24px }
+@media (max-width: 759px) {
+  main { left: 16px; top: 12px; right: 16px; width: auto }
+  h1 { font-size: 15px } #regle { font-size: 16px; line-height: 1.28; margin-top: 6px }
+  #ou { margin-top: 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap } h2 { font-size: 26px } h2.long { font-size: 21px } #lieu { font-size: 14px; margin: 0 }
+  #phrase { font-size: 15px; margin-top: 4px } #mers { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 6px; font-size: 14px } #mers li { margin: 0 } #mers li::before { width: 18px }
+  .guide #ou, .guide #phrase { display: none } body:not(.guide) #regle { display: none }
+  main > .boutons { position: fixed; left: 16px; bottom: calc(var(--bande) + 10px); margin: 0 } #finale { right: 16px }
+  #partir { left: auto; right: 16px; bottom: calc(var(--bande) + 10px) } #partir label { display: none } #depart { width: 124px } #propositions { left: auto; right: 0; width: 270px } .fin #partir { display: none }
+  #son { right: 12px; top: 8px; height: 34px; padding: 0 9px; font-size: 14px; border: 0; text-decoration: underline; text-underline-offset: 3px; background: none } #sources { display: none }
+}
+@media (min-width: 760px) and (max-height: 640px) {
+  main { left: 16px; top: 10px; width: 280px } #partir { left: 16px; bottom: calc(var(--bande) + 10px) } #partir label { display: none } #regle, #phrase { font-size: 15px; line-height: 1.3; margin-top: 4px }
+  #ou { margin-top: 8px } h2 { font-size: 26px } h2.long { font-size: 21px } #lieu { font-size: 14px; margin-top: 2px } #mers { margin-top: 6px; font-size: 14px } #mers li { margin-top: 2px } .boutons { margin-top: 8px } main button { height: 36px; padding: 0 10px }
+  .guide #ou, .guide #phrase, body:not(.guide) #regle, .fin #partir { display: none } #son { top: 10px; right: 12px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

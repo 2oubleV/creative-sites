@@ -1,0 +1,6 @@
+communes.txt : noms, codes, positions et tranche de population des communes de France métropolitaine.
+Source : https://geo.api.gouv.fr (API Découpage administratif) et le jeu « Contours administratifs » de data.gouv.fr.
+La colonne « mer » est calculée à partir des contours et du trait de côte Natural Earth (domaine public) ; ce n'est pas une liste officielle.
+
+Cette base dérivée est mise à disposition sous licence ODbL 1.0 : https://opendatacommons.org/licenses/odbl/1-0/
+Colonnes, séparées par « ; » : nom, code Insee, x et y (Lambert 93, en centaines de mètres), 10 fois le logarithme de la population, mer (1 Manche et mer du Nord, 2 Atlantique, 3 Méditerranée).

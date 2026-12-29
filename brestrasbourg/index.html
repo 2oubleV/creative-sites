@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brestrasbourg</title>
+<meta name="description" content="Étire les noms des villages de France et soude-les en un seul mot qui touche les trois mers.">
+<meta name="theme-color" content="#ECEFF1">
+<meta property="og:title" content="Brestrasbourg">
+<meta property="og:description" content="Étire les noms des villages de France et soude-les en un seul mot qui touche les trois mers.">
+<meta property="og:image" content="https://2oublev.github.io/creative-skills/brestrasbourg/partage.jpg">
+<meta property="og:url" content="https://2oublev.github.io/creative-skills/brestrasbourg/">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+</head>
+<body class="guide">
+<canvas id="carte" tabindex="0" role="application" aria-label="Carte de France faite de lettres. Flèches pour choisir un village, Entrée pour souder, I pour un indice, Retour arrière pour revenir."></canvas>
+<main>
+<h1>Brestrasbourg</h1>
+<p id="regle">Tire le mot jusqu'à un village qui commence par ses dernières lettres. But : un seul mot qui touche les trois mers.</p>
+<div id="ou"><h2 id="village"></h2><p id="lieu"></p></div>
+<p id="phrase"></p>
+<ul id="mers"><li>Manche, mer du Nord</li><li>Atlantique</li><li>Méditerranée</li></ul>
+<div class="boutons"><button id="indice" type="button">Un indice</button><button id="revenir" type="button" hidden>Revenir</button><button id="hasard" type="button" class="plein" hidden>Un village au hasard</button></div>
+<div id="finale" class="boutons" hidden><button id="garder" type="button" class="plein">Garder l'affiche</button><button id="reecouter" type="button">Réécouter</button><button id="prononcer" type="button" hidden>Prononcer</button><button id="autre" type="button">Recommencer</button></div>
+<p id="touches">Au clavier : <kbd>←</kbd> <kbd>→</kbd> choisir, <kbd>Entrée</kbd> souder, <kbd>I</kbd> indice, <kbd>⌫</kbd> revenir</p>
+</main>
+<form id="partir" autocomplete="off"><label for="depart">Partir de</label><input id="depart" type="text" placeholder="…" role="combobox" aria-expanded="false" aria-controls="propositions" aria-autocomplete="list" spellcheck="false"><ul id="propositions" role="listbox" hidden></ul></form>
+<button id="son" type="button">Couper le son</button>
+<dialog id="cadre" aria-label="Ton affiche"><img id="image" alt=""><div class="boutons"><a id="telecharger" class="plein">Enregistrer l'image</a><button id="partager" type="button" hidden>Partager</button><button id="fermer" type="button">Fermer</button></div></dialog>
+<p id="annonce" class="cache" aria-live="polite"></p>
+<a id="sources" href="https://geo.api.gouv.fr" target="_blank" rel="noopener">Communes : geo.api.gouv.fr, ODbL</a>
+<noscript><p class="sans">Il faudrait JavaScript pour étirer les noms des villages.<img src="./partage.jpg" alt="BREST étiré sur la carte de France jusqu'à STRASBOURG, en une seule bande de lettres noires."></p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
