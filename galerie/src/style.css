@@ -1,94 +1,31 @@
-@import '@fontsource/instrument-sans/latin-400.css';
-@import '@fontsource/instrument-sans/latin-500.css';
-:root { --mur: #DFE1E1; --clair: #EDEEEE; --ombre: #D3D6D6; --papier: #FCFCFB; --dos: #ECECEA; --encre: #17181A; --gris: #54585C; --pastille: #D2382B; --m: clamp(16px, 2.4vw, 36px); }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--mur); color: var(--encre); font: 16px/1.4 'Instrument Sans', system-ui, sans-serif; }
-h1 { margin: 0; font: inherit; font-weight: 500; }
-p { margin: 0; }
-a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-button { appearance: none; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
-:focus-visible { outline: 2px solid var(--encre); outline-offset: 4px; }
-.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-[hidden] { display: none !important; }
-
-/* Sans JavaScript : les estampes sont simplement posées sur le mur. */
-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: var(--m); }
-.titre { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.titre p { color: var(--gris); }
-#scene { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 36px 28px; padding: var(--m); }
-.estampe { color: inherit; text-decoration: none; }
-.face { display: block; background: var(--papier); padding: 0 14px 14px; }
-.face b { display: flex; align-items: center; height: 42px; font-weight: 500; white-space: nowrap; }
-.image { display: block; overflow: hidden; background: #c9cccc; position: relative; }
-.image img, .image video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.dos, .voile, html:not(.js) .boutons, html:not(.js) #bord { display: none; }
-.phrase { display: block; margin-top: 10px; }
-.technique { color: var(--gris); font-size: 14px; }
-
-/* Le bac */
-.js, .js body { height: 100%; overflow: hidden; }
-.js body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
-.js #galerie { position: fixed; inset: 0; background: radial-gradient(75% 70% at 50% 34%, var(--clair), var(--mur) 60%, var(--ombre)); visibility: hidden; }
-.js.pret #galerie { visibility: visible; }
-.js.dedans #galerie { visibility: hidden; }
-.js header { position: absolute; z-index: 3; left: 0; right: 0; top: 0; pointer-events: none; }
-.js header a, .js header button { pointer-events: auto; }
-.js header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -14px; background: linear-gradient(#E5E7E7 72%, #E5E7E700); opacity: 0; transition: opacity .3s; }
-.js .planche header::before { opacity: 1; }
-.boutons { display: flex; gap: 22px; }
-.boutons button, #entrer { position: relative; white-space: nowrap; }
-.boutons button::after, #entrer::after, .titre a::after { content: ''; position: absolute; inset: -12px -10px; }
-.titre a { position: relative; }
-.boutons button:hover, .js .titre a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-#son { min-width: 6.4em; text-align: right; }
-
-.js #scene { display: block; position: absolute; inset: 0; padding: 0; overflow: clip; perspective: 1900px; perspective-origin: 50% 12%; touch-action: none; }
-.js .estampe { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); transform-origin: 50% 100%; transform-style: preserve-3d; will-change: transform; visibility: hidden; outline: none; }
-.js .face, .js .dos { display: block; position: absolute; inset: 0; padding: 0; background: var(--papier); backface-visibility: hidden; box-shadow: 0 0 0 1px #17181a14, 0 -2px 10px rgba(23, 24, 26, var(--o, .12)); }
-.js .face { bottom: calc(0px - var(--b, 0px)); }
-.js .dos { background: var(--dos); transform: rotateX(180deg); }
-.js .face b { position: absolute; left: var(--p); right: var(--p); top: 0; height: var(--t); }
-.js .image { position: absolute; left: var(--p); right: var(--p); top: var(--t); bottom: calc(var(--p) + var(--b, 0px)); }
-.image video { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
-.image video.joue { opacity: 1; }
-.js .voile { display: block; position: absolute; inset: 0; background: #C9CDCD; opacity: 0; pointer-events: none; }
-.js .estampe .phrase, .js .estampe .technique { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.js .estampe:focus-visible .face { box-shadow: 0 0 0 2px var(--encre); }
-/* la pastille rouge des galeries : celle-ci, tu l'as déjà visitée */
-.js .estampe.vue .face::after { content: ''; position: absolute; right: var(--p); top: calc(var(--t) / 2 - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--pastille); opacity: var(--pa, 1); }
-.nom { position: absolute; left: 0; top: 0; max-width: var(--n); display: flex; align-items: center; gap: 7px; font-size: 15px; opacity: 0; pointer-events: none; }
-.nom span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nom.vue::after { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pastille); }
-
-#bord { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: var(--l); background: linear-gradient(#F3F4F3, #E3E5E4); box-shadow: 0 -1px 0 #fff, 0 -10px 26px -6px #17181a33; will-change: transform; }
-#cartel { width: var(--lc); margin: 0 auto; padding: 18px var(--p) 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; }
-#phrase { max-width: 62ch; text-wrap: pretty; }
-#entrer { grid-row: span 2; font-weight: 500; justify-self: end; align-self: start; padding: 11px 22px 12px; background: var(--encre); color: var(--papier); text-decoration: none; transition: background .2s; }
-#entrer:hover { background: #3A3D41; }
-#detail { grid-column: 1; grid-row: 2; }
-#detail, #rang { font-size: 14px; color: var(--gris); }
-#rang { grid-column: 1; grid-row: 2; justify-self: end; font-variant-numeric: tabular-nums; }
-
-/* L'image quitte l'estampe et devient le site */
-#envol, #oeuvre { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-#envol { z-index: 5; }
-#envol div { position: absolute; transform-origin: 0 0; will-change: transform; box-shadow: 0 0 60px #17181a33; }
-#envol canvas, #envol video, #envol img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#oeuvre { z-index: 6; opacity: 0; transition: opacity .3s; }
-#oeuvre.la { opacity: 1; pointer-events: auto; transition-duration: .5s; }
-#oeuvre iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-#retour { position: fixed; z-index: 7; left: 0; top: 50%; transform-origin: 0 0; rotate: -90deg; translate: 0 50%; padding: 8px 14px 9px; background: var(--papier); color: var(--encre); font-size: 15px; line-height: 1.2; white-space: nowrap; box-shadow: 0 0 0 1px #17181a1f, 0 3px 14px #17181a40; transition: padding .2s; }
-#retour:hover, #retour:focus-visible { padding-bottom: 17px; }
-
-@media (max-width: 700px) {
-  .titre { display: block; min-width: 0; }
-  .titre p { white-space: nowrap; width: 0; }
-  .boutons { gap: 18px; }
-  #cartel { gap: 8px 20px; padding-top: 16px; }
-  #phrase { grid-column: 1 / -1; }
-  #entrer { grid-row: 2; grid-column: 2; padding: 9px 18px 10px; }
-  #detail { grid-row: 2; grid-column: 1; align-self: center; }
-  #rang { display: none; }
-}
-@media (max-height: 520px) { header { padding: 12px var(--m); } #cartel { padding-top: 12px; } .js .face b, .nom { font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; } }
+/* Le mur : des tirages de toutes tailles, accrochés sur un mur sans fin qui prend la couleur du site le plus proche. */
+@property --mur { syntax: '<color>'; inherits: true; initial-value: #5C8BFF; }
+@property --trait { syntax: '<color>'; inherits: true; initial-value: #111111; }
+header { display: flex; justify-content: space-between; gap: 24px; font-size: clamp(16px, 1vw, 24px); }
+.doigt { display: none; }
+.js #galerie { background: var(--mur); color: var(--trait); transition: --mur .55s, --trait .35s; }
+.js #mur { position: absolute; inset: 0; overflow: clip; touch-action: none; cursor: grab; }
+.js #mur.tire, .js #mur.tire .vue { cursor: grabbing; }
+.js .groupe { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.js .groupe .vue { cursor: pointer; will-change: transform; background: #0002; }
+.js .loin .vue { cursor: zoom-in; }
+.js .groupe canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .25s; }
+.js .groupe canvas.joue { opacity: 1; }
+.js .groupe .mot { position: absolute; left: 0; top: 0; font-size: 100px; line-height: 1; transform-origin: 0 0; font-family: var(--police); font-weight: var(--graisse); font-style: var(--pente); }
+.js .debout { position: absolute; width: 0; height: 0; rotate: -90deg; }
+.js .texte { position: absolute; transition: opacity .3s; pointer-events: none; }
+.js .texte b { display: block; font-weight: 550; font-size: clamp(16px, calc(var(--u) * .215), 26px); line-height: 1.27; text-wrap: pretty; }
+.js .texte span { display: block; margin-top: 6px; font-size: clamp(14px, calc(var(--u) * .165), 19px); line-height: 1.3; }
+.js .loin .texte, .js .groupe:not(.actif) .texte { opacity: 0; }
+/* la liste des œuvres reste dans la page pour le clavier et les lecteurs d'écran */
+.js #scene .oeuvre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.js .groupe.choisi .vue:first-child { outline: 4px solid var(--trait); outline-offset: 5px; }
+.js header { position: absolute; z-index: 3; left: 0; right: 0; top: 0; padding: 14px; pointer-events: none; }
+.js header h1, .js header button, .js #aide { background: var(--mur); padding: 7px 12px 8px; }
+.js header button { pointer-events: auto; font-weight: 650; position: relative; }
+.js header button::after { content: ''; position: absolute; inset: -8px 0; }
+.boutons { display: flex; gap: 6px; }
+.js header button:hover { background: var(--trait); color: var(--mur); }
+.js #aide { position: absolute; z-index: 3; left: 14px; bottom: 14px; font-size: clamp(16px, 1vw, 24px); pointer-events: none; }
+@media (hover: none) { .souris { display: none; } .doigt { display: inline; } }
+@media (max-width: 700px) { .js header { padding: 10px; gap: 8px; font-size: 15px; } .js header h1, .js header button { padding: 7px 9px 8px; } .js #aide { left: 10px; bottom: 10px; font-size: 15px; } }

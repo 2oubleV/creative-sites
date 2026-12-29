@@ -1,34 +1,30 @@
-# Derrière la toile
+# Derrière la toile : le mur
 
-Sujet : la galerie qui présente les sites créatifs. Sobre, faite pour grandir, et neutre pour accueillir n'importe quel style.
+Sujet : la galerie qui présente les sites créatifs. Trois mises en page existent, une par branche :
+`galerie-bandeaux`, `galerie-mur`, `galerie-plongee`. Elles partagent `src/commun/`, `oeuvres.json` et les films.
 
 ```
-Phrase        : C'est le site où tu feuillettes un bac d'estampes, et chaque estampe s'ouvre sur un vrai site.
-Geste         : tirer l'estampe de devant vers soi (molette, flèches, doigt).
-Invitation    : le haut des estampes suivantes dépasse, avec leur titre ; celle de devant s'incline
-                d'elle-même tant qu'on n'a rien fait ; une ligne dit comment faire, puis disparaît.
-Réponse       : l'estampe bascule dans le bac avec un bruit de papier, les autres avancent d'un rang.
-Entrer        : l'image quitte son papier, remplit l'écran, et devient le vrai site, en direct.
-                « Revenir au bac », Échap ou le bouton retour la reposent à sa place.
-Tout voir     : les estampes s'étalent sur la table, toutes au même format, puis se rangent.
-Trace         : une pastille rouge sur ce qu'on a déjà visité, comme dans les galeries.
-Monde         : le bac à estampes et la marge blanche du tirage.
-Rendu         : DOM et transformations 3D en CSS, ressorts en JavaScript, sans bibliothèque.
-Palette       : #DFE1E1 mur · #FCFCFB papier · #17181A encre · #54585C texte secondaire · #D2382B pastille.
-                Toute autre couleur vient des œuvres.
-Typo          : Instrument Sans, une seule taille ou presque : la typo se tait.
-Son           : papier qui bascule, pile qu'on étale, image qui s'envole.
+Phrase        : C'est le site où tu tires un mur sans fin, et le mur prend la couleur du site vers lequel tu vas.
+Geste         : tirer le mur dans tous les sens (souris, doigt, molette, flèches).
+Invitation    : on arrive de loin, le mur s'approche ; les voisins dépassent des bords ; le mur glisse seul
+                tant qu'on n'y a pas touché ; une phrase dit comment faire.
+Réponse       : le mur suit la main, recule quand on tire fort, puis se pose sur un site et change de couleur.
+Entrer        : l'image cliquée, même un détail, s'agrandit et devient le vrai site, en direct.
+Tout voir     : le mur recule jusqu'à montrer tous les sites (bouton, Espace, ou pincer).
+Trace         : « Déjà visité » sous les sites qu'on a ouverts.
+Monde         : le mur d'atelier où l'on épingle grandes images, détails agrandis et titres avant une exposition.
+Rendu         : images et lettres à plat, sans cadre ni ombre ; DOM et transformations CSS, sans bibliothèque.
+Palette       : celle du site au centre (`style.fond` et `style.encre` dans oeuvres.json), pour tout l'écran.
+Typo          : celle de chaque site pour son titre ; Roboto Flex pour les textes.
+Son           : papier qui glisse, une note sourde par site.
 ```
 
 ## Les règles qui la font tenir
 
-1. Un seul site en grand à la fois : deux styles opposés ne se gênent pas.
-2. Le même papier pour tous : la marge blanche va avec tout.
-3. Seule l'estampe de devant est animée ; les autres sont des images fixes.
-4. La pile se resserre vers le fond : essayée à 4, 12 et 40 œuvres.
+1. Cinq accrochages différents (`src/accrochage.js`), trois pour les écrans en hauteur ; chacun a un film, un titre, un texte et le plus souvent un détail agrandi.
+2. La grille est en quinconce et sans fin : deux voisins ne montrent jamais le même site, dès cinq sites.
+3. Tout l'écran n'a que deux couleurs à la fois, celles du site au centre ; le reste vient des images.
+4. Un seul film tourne à la fois, et son détail agrandi bouge avec lui.
+5. Essayée avec 1, 5 et 40 œuvres.
 
 Essayer une autre liste : `OEUVRES=/chemin/liste.json npm run dev`.
-
-## Écartées
-
-La toile percée (trop abstraite) ; le métro, le ticket de caisse, les théâtres de papier (trop de décor) ; les lames d'images côte à côte (ne grandissent pas, et les styles se gênent). Leur code est dans `lab/galerie-essais`.
